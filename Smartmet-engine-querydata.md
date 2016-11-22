@@ -33,8 +33,14 @@ FeelsLike, sunset, day length, etc.
 
 #Configuration
 
-* maxthreads = n;
-* producers =
+* maxthreads
+<pre><code>
+maxthreads = n;
+</code></pre>
+
+* producers 
+<pre><code>
+producers
 [ 
   
         producer 1 // for example "ecmwf_world_kalman",
@@ -44,16 +50,21 @@ FeelsLike, sunset, day length, etc.
 	producer n //"ecmwf_europe_probability"
 ]
 
+</code></pre>
 
 * Synchronization configuration (optional)
+
+<pre><code>
 synchro:
   {
        port            = portaddress;
        hostname        ="host"  //Hostname is optional
  };
+</code></pre>
 
 * Details of the producer
 
+<pre><code>
 // types: grid, points
 // leveltypes: surface, pressure, model
 // number_to_keep: Number of files to keep for a producer 
@@ -78,5 +89,7 @@ producer 2:
 
 	...
 }
+
+</code></pre>
 
 
