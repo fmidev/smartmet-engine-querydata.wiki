@@ -6,11 +6,11 @@ Table of Contents
 
 #Introduction
 
-In the Smartmet Server, the engines provide shared access to the data
+In the SmartMet Server, the engines provide shared access to the data
 and the plugins provide APIs based on the services provided by the
 engines.
 
-The architecture of the Smartmet Server is given in the figure below.
+The architecture of the SmartMet Server is given in the figure below.
 ![](images/smartmet_server_schematic_dia.png)
 
 The querydata engine referred to as QEngine provides access to the grid
