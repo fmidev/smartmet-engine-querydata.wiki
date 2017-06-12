@@ -74,7 +74,7 @@ Some details and possible values of the producer:
 ```
 *  types: grid, points
 *  leveltypes: surface, pressure, model
-*  number_to_keep: Number of files to keep for a producer, for examplee 2 
+*  number_to_keep: Number of files to keep for a producer, for example 2 
 *  refresh_interval_secs: Refresh interval for a producer in seconds, for example 60
 ```
 
