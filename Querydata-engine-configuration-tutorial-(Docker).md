@@ -87,11 +87,9 @@ maxthreads = n;
 
 ```
 //Synchronization configuration (optional)
+
 synchro:
-{
-  port
-= 31338;
-#   hostname
-= "fmi-open-data"; //Removed this so unique hostnames will be generated
-};
-```
+  {
+       port            = portaddress;
+       hostname        ="host"  //Hostname is optional
+ };
