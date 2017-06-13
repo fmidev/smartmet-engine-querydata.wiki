@@ -93,3 +93,13 @@ synchro:
        port            = portaddress;
        hostname        ="host"  //Hostname is optional
  };
+
+5. You can test querydata by query below that can be used to obtain the information about the currently loaded querydata:
+```
+http://hostname:8080/admin?what=qengine
+```
+You should see something like this:
+
+![](https://github.com/fmidev/smartmet-plugin-wms/wiki/images/QengineData.PNG)
+
+**Note:** replace hostname with your host machine name, by localhost or by host-ip. This depends on where you have the container you are using.
