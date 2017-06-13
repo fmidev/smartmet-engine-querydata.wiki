@@ -93,7 +93,7 @@ synchro:
        port            = portaddress;
        hostname        ="host"  //Hostname is optional
  };
-
+```
 5. You can test querydata by query below that can be used to obtain the information about the currently loaded querydata:
 ```
 http://hostname:8080/admin?what=qengine
