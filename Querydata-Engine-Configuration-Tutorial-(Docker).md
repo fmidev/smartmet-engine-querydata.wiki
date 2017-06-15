@@ -24,17 +24,8 @@ verbose = true;
 # Note: order is significant
 producers =
 [
-        "hirlam_europe_surface"
-#        "hirlam-knmi_europe_surface",
-#       "icon_world_surface",
-#       "icon_world_pressure",
-#       "gfs_world_surface",
-#       "gfs_world_pressure",
-#       "gem_world_surface",
-#       "gem_world_pressure",
-#       "gensavg_world_surface",
-#       "gensctrl_world_surface",
-#       "hbm-fmi"
+        "hirlam_europe_surface",
+        "hirlam_europe_pressure"
 ];
 
 // types: grid, points
