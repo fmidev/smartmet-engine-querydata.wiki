@@ -4,7 +4,7 @@ This tutorial explains how to configure the querydata engine (QEngine) of the Sm
 
 ## Prereqs
 
-Docker software has been installed on some Linux server where you have access to already and the smartmerserver docker container is up and running.
+Docker software has been installed on some Linux server where you have access to already and the smartmetserver docker container is up and running.
 
 ### File querydata.conf
 
@@ -94,4 +94,4 @@ You should see something like this:
 
 ![](https://github.com/fmidev/smartmet-plugin-wms/wiki/images/QengineData.PNG)
 
-**Note:** replace hostname with your host machine name, by localhost or by host-ip. This depends on where you have the container you are using.
+**Note:** Replace hostname with your host machine name, by localhost or by host-ip. This depends on where you have the container you are using.
