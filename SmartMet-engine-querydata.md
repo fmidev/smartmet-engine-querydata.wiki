@@ -35,15 +35,15 @@ FeelsLike, sunset, day length, etc.
 
 ## Generic settings
 
-* {{verbose = true/false}} - in verbose mode the engine will report newly loaded data
-* {{maxthreads = N}} - the number of threads used to read data on start up
-* {{valid_points_cache_dir = "path"}} - directory where to cache information on the grids
+* `verbose = true/false` - in verbose mode the engine will report newly loaded data
+* `maxthreads = N` - the number of threads used to read data on start up
+* `valid_points_cache_dir = "path"` - directory where to cache information on the grids
 
 ## Overriding generic settings
 
-Settings can be overridden for groups of hosts using an {{overrides}} group. Sample configuration:
+Settings can be overridden for groups of hosts using an `overrides` group. Sample configuration:
 
-{code}
+```
 overrides:
 (
    {
@@ -56,14 +56,14 @@ overrides:
       maxthreads = 50;                  # use more threads on powerful servers
    }
 )
-{code}
+```
 
 ## Producers
 
-The {{producers}} setting will list the producers in the order they will be used for finding a producer for the requested coordinates if no producer is otherwise set in the request. Producers may be grouped using an {{alias}} command to limit the search.
+The `producers` setting will list the producers in the order they will be used for finding a producer for the requested coordinates if no producer is otherwise set in the request. Producers may be grouped using an `alias` command to limit the search.
 
 Sample configuration:
-{code}
+```
 producers =
 [
     "local_default_model",   # local high resolution model
@@ -71,10 +71,10 @@ producers =
     "ecmwf_world",           # this will match any coordinate
     ....                     # and hence the remaining producers must be requested explicitly by name
 ]
-{code}
+```
 
 Each producer is configured in more detail using a top level block as follows:
-{code}
+```
 hirlam_scandinavia:
 {
         mmap                    = false;
@@ -89,18 +89,18 @@ hirlam_scandinavia:
         update_interval         = "PT1H";
         minimum_expires         = "PT10M";
 };
-{code}
+```
 
 The individual settings are as follows
-* {{alias}} - optional grouping for the producer
-* {{directory}} - path to the querydata files
-* {{pattern}} - required filename pattern
-* {{forecast}} - true for forecasts, false for observations
-* {{climatology}} - false by default. If true, the data can be queried for any year, only the date part matters
-* {{type}} - grid, points. Some operations are permitted only for grids or points.
-* {{leveltype}} - surface, pressure, model, points
-* {{refresh_interval_secs}} - how often to check the directory for changes
-* {{number_to_keep}} - how many newest models to keep in the engine. Should be at least two for directories that change over time in server clusters.
-* {{update_interval}} - estimated update interval for the data, used for expiration headers
-* {{minimum_expires}} - minimum expiration header even though the model might be just a minute or two late
-* {{mmap}} - true by default, often set to false for the most important local model
+* `alias` - optional grouping for the producer
+* `directory` - path to the querydata files
+* `pattern` - required filename pattern
+* `forecast` - true for forecasts, false for observations
+* `climatology` - false by default. If true, the data can be queried for any year, only the date part matters
+* `type` - grid, points. Some operations are permitted only for grids or points.
+* `leveltype` - surface, pressure, model, points
+* `refresh_interval_secs` - how often to check the directory for changes
+* `number_to_keep` - how many newest models to keep in the engine. Should be at least two for directories that change over time in server clusters.
+* `update_interval` - estimated update interval for the data, used for expiration headers
+* `minimum_expires` - minimum expiration header even though the model might be just a minute or two late
+* `mmap` - true by default, often set to false for the most important local model
