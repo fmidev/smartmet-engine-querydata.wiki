@@ -33,63 +33,74 @@ FeelsLike, sunset, day length, etc.
 
 # Configuration
 
-* maxthreads
-<pre><code>
-maxthreads = n;
-</code></pre>
+## Generic settings
 
-* producers 
-<pre><code>
-producers
-[ 
-  
-        producer 1 // for example "ecmwf_world_kalman",
-     	producer 2 //hirlam
-	...
-		
-	producer n //"ecmwf_europe_probability"
+* {{verbose = true/false}} - in verbose mode the engine will report newly loaded data
+* {{maxthreads = N}} - the number of threads used to read data on start up
+* {{valid_points_cache_dir = "path"}} - directory where to cache information on the grids
+
+## Overriding generic settings
+
+Settings can be overridden for groups of hosts using an {{overrides}} group. Sample configuration:
+
+{code}
+overrides:
+(
+   {
+      name = [ "test1", "test2.fmi" ];  # host name prefixes
+      maxthreads = 5;                   # do not use too many threads on test machines
+      verbose    = true;                # report what is being done on test machines
+   },
+   {
+      name = [ "super1", "super2" ];
+      maxthreads = 50;                  # use more threads on powerful servers
+   }
+)
+{code}
+
+## Producers
+
+The {{producers}} setting will list the producers in the order they will be used for finding a producer for the requested coordinates if no producer is otherwise set in the request. Producers may be grouped using an {{alias}} command to limit the search.
+
+Sample configuration:
+{code}
+producers =
+[
+    "local_default_model",   # local high resolution model
+    "hirlam_europe",
+    "ecmwf_world",           # this will match any coordinate
+    ....                     # and hence the remaining producers must be requested explicitly by name
 ]
+{code}
 
-</code></pre>
-
-* Synchronization configuration (optional)
-
-<pre><code>
-synchro:
-  {
-       port            = portaddress;
-       hostname        ="host"  //Hostname is optional
- };
-</code></pre>
-
-* Details of the producer
-
-<pre><code>
-// types: grid, points
-// leveltypes: surface, pressure, model
-// number_to_keep: Number of files to keep for a producer 
-// refresh_interval: Refresh interval for a producer
-
-
-producer 1:
+Each producer is configured in more detail using a top level block as follows:
+{code}
+hirlam_scandinavia:
 {
-        alias                   = "alias_name";
-        directory               = "directory path ";
-        pattern                 = ".*_ecmwf_sochi_surface\.sqd$";
+        mmap                    = false;
+        alias                   = "hirlam";
+        directory               = "/path/to/hirlam/scandinavia/querydata";
+        pattern                 = ".*_hirlam_scandinavia\.sqd$";
         forecast                = true;
-        type                    = "grid"; // type can be points also
+        type                    = "grid";
         leveltype               = "surface";
-        refresh_interval_secs   = n;
+        refresh_interval_secs   = 45;
         number_to_keep          = 2;
+        update_interval         = "PT1H";
+        minimum_expires         = "PT10M";
 };
+{code}
 
-producer 2:
-{
-
-
-	...
-}
-
-</code></pre>
-
-
+The individual settings are as follows
+* {{alias}} - optional grouping for the producer
+* {{directory}} - path to the querydata files
+* {{pattern}} - required filename pattern
+* {{forecast}} - true for forecasts, false for observations
+* {{climatology}} - false by default. If true, the data can be queried for any year, only the date part matters
+* {{type}} - grid, points. Some operations are permitted only for grids or points.
+* {{leveltype}} - surface, pressure, model, points
+* {{refresh_interval_secs}} - how often to check the directory for changes
+* {{number_to_keep}} - how many newest models to keep in the engine. Should be at least two for directories that change over time in server clusters.
+* {{update_interval}} - estimated update interval for the data, used for expiration headers
+* {{minimum_expires}} - minimum expiration header even though the model might be just a minute or two late
+* {{mmap}} - true by default, often set to false for the most important local model
