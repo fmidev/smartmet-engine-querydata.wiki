@@ -104,3 +104,4 @@ The individual settings are as follows
 * `update_interval` - estimated update interval for the data, used for expiration headers
 * `minimum_expires` - minimum expiration header even though the model might be just a minute or two late
 * `mmap` - true by default, often set to false for the most important local model
+* `max_age` - time when the data should be dropped from the engine even if it still exists on the disk
