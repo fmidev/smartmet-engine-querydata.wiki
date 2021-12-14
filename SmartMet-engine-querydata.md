@@ -99,9 +99,9 @@ The individual settings are as follows
 * `climatology` - false by default. If true, the data can be queried for any year, only the date part matters
 * `type` - grid, points. Some operations are permitted only for grids or points.
 * `leveltype` - surface, pressure, model, points
-* `refresh_interval_secs` - how often to check the directory for changes
-* `number_to_keep` - how many newest models to keep in the engine. Should be at least two for directories that change over time in server clusters.
-* `update_interval` - estimated update interval for the data, used for expiration headers
-* `minimum_expires` - minimum expiration header even though the model might be just a minute or two late
+* `refresh_interval_secs` - (default: 60) How often to check the directory for changes
+* `number_to_keep` - (default: 2) How many newest models to keep in the engine. Should be at least two for directories that change over time in server clusters.
+* `update_interval` - (default: 3600) Estimated update interval for the data, used for expiration headers
+* `minimum_expires` - (default: 600) Minimum expiration header even though the model might be just a minute or two late
 * `mmap` - true by default, often set to false for the most important local model
 * `max_age` - time when the data should be dropped from the engine even if it still exists on the disk
