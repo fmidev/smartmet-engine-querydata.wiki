@@ -100,7 +100,7 @@ The individual settings are as follows
 * `type` - grid, points. Some operations are permitted only for grids or points.
 * `leveltype` - surface, pressure, model, points
 * `refresh_interval_secs` - (default: 60) How often to check the directory for changes
-* `number_to_keep` - (default: 2) How many newest models to keep in the engine. Should be at least two for directories that change over time in server clusters.
+* `number_to_keep` - (default: 2) How many newest models to keep in the engine. Should be at least two for directories that change over time in server clusters. If the data is static and never updates, the value can be set to 1. When using "multifile mode" this value should be greater than two, or if old data is otherwise often requested using origintime-settings.
 * `update_interval` - (default: 3600) Estimated update interval for the data, used for expiration headers
 * `minimum_expires` - (default: 600) Minimum expiration header even though the model might be just a minute or two late
 * `mmap` - true by default, often set to false for the most important local model
