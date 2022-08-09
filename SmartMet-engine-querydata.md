@@ -112,4 +112,4 @@ The individual settings are as follows
 
 For historical reasons durations can be specified using ISO8601 or as simple offsets:
 * 0, 0m, 0h (zero offset with or without units)
-* (+|-)<N><unit> where N is a positive integer and unit is one of 'm' (minutes), 'h' (hours), 'w' (weeks) or 'y' (years). If the units are omitted, minutes will be used.
+* (+|-){N}{unit} where N is a positive integer and unit is one of 'm' (minutes), 'h' (hours), 'w' (weeks) or 'y' (years). If the units are omitted, minutes will be used.
