@@ -84,10 +84,12 @@ hirlam_scandinavia:
         forecast                = true;
         type                    = "grid";
         leveltype               = "surface";
+        fullgrid                = false;
         refresh_interval_secs   = 45;
         number_to_keep          = 2;
         update_interval         = "PT1H";
         minimum_expires         = "PT10M";
+        relative_uv             = false;
 };
 ```
 
@@ -99,9 +101,11 @@ The individual settings are as follows
 * `climatology` - false by default. If true, the data can be queried for any year, only the date part matters
 * `type` - grid, points. Some operations are permitted only for grids or points.
 * `leveltype` - surface, pressure, model, points
+* `fullgrid` - true if data is valid for all points, saves speed when server starts
 * `refresh_interval_secs` - (default: 60) How often to check the directory for changes
 * `number_to_keep` - (default: 2) How many newest models to keep in the engine. Should be at least two for directories that change over time in server clusters. If the data is static and never updates, the value can be set to 1. When using "multifile mode" this value should be greater than two, or if old data is otherwise often requested using origintime-settings.
 * `update_interval` - (default: 3600) Estimated update interval for the data, used for expiration headers
 * `minimum_expires` - (default: 600) Minimum expiration header even though the model might be just a minute or two late
 * `mmap` - true by default, often set to false for the most important local model
 * `max_age` - time when the data should be dropped from the engine even if it still exists on the disk
+* `relative_uv` - are wind U- and V-components relative to the local grid orientation or east/north components
