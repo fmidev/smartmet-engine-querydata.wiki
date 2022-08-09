@@ -109,3 +109,7 @@ The individual settings are as follows
 * `mmap` - true by default, often set to false for the most important local model
 * `max_age` - time when the data should be dropped from the engine even if it still exists on the disk
 * `relative_uv` - are wind U- and V-components relative to the local grid orientation or east/north components
+
+For historical reasons durations can be specified using ISO8601 or as simple offsets:
+* 0, 0m, 0h (zero offset with or without units)
+* (+|-)<N><unit> where N is a positive integer and unit is one of 'm' (minutes), 'h' (hours), 'w' (weeks) or 'y' (years). If the units are omitted, minutes will be used.
